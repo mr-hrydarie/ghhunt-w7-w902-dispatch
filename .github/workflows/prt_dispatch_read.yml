@@ -7,7 +7,7 @@ jobs:
   prt:
     runs-on: ubuntu-latest
     steps:
-      - name: Dispatch with GITHUB_TOKEN (contents: read only)
+      - name: Dispatch with GITHUB_TOKEN contents read only
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}

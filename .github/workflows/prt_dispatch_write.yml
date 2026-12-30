@@ -8,7 +8,7 @@ jobs:
   prt:
     runs-on: ubuntu-latest
     steps:
-      - name: Dispatch with GITHUB_TOKEN (actions: write)
+      - name: Dispatch with GITHUB_TOKEN actions write
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
