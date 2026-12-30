@@ -1,0 +1,15 @@
+name: W902 SelfHosted Probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: [self-hosted, Linux]
+    steps:
+      - name: Echo
+        run: |
+          echo "W902_SELFHOSTED_PROBE=yes"
+          echo "RUNNER_NAME=$RUNNER_NAME"
+          echo "HOST=${{ runner.name }}"
+          echo "OS=${{ runner.os }} ARCH=${{ runner.arch }}"
