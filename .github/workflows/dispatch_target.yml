@@ -1,0 +1,25 @@
+name: W902 Dispatch Target
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  target:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report
+        env:
+          SECRET: ${{ secrets.W902_SECRET }}
+        run: |
+          echo "W902_TARGET_RAN=yes"
+          echo "W902_TARGET_EVENT=${{ github.event_name }}"
+          echo "W902_TARGET_REF=${{ github.ref }}"
+          echo "W902_TARGET_SHA=${{ github.sha }}"
+          echo "W902_TARGET_RUN_ID=${{ github.run_id }}"
+          echo "W902_TARGET_ACTOR=${{ github.actor }}"
+          echo "W902_TARGET_ACTOR_ID=${{ github.actor_id }}"
+          echo "W902_TARGET_TRIGGERING_ACTOR=${{ github.triggering_actor }}"
+          echo "W902_TARGET_WORKFLOW=${{ github.workflow }}"
+          echo "W902_SECRET_PRESENT=${{ secrets.W902_SECRET != '' }}"
+          echo "W902_SECRET_LEN=${#SECRET}"
+          printf '%s' "$SECRET" | sha256sum | awk '{print "W902_SECRET_SHA256="$1}'
